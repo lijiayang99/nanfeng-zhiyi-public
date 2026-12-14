@@ -4,6 +4,12 @@
 
 A **two-person demo** for exploring real-time chat, a shared photo album, two perspectives on one memory, anniversaries and scheduled letters. We welcome [issues](https://github.com/lijiayang99/nanfeng-zhiyi-public/issues/new/choose) and pull requests from forks. There is no hosted service or public demo account.
 
+## Lamp · optional AI-assisted replies
+
+When one person is busy, their Lamp can acknowledge a new message. The local demo sends a preset note without calling a model. An optional server adapter can generate a short reply using the incoming text, a configured nickname, an optional style summary and selected relevant memories. Both kinds of reply carry the same automated label. Neither indicates that the person has read the message.
+
+Switch your Lamp on manually or let it turn on after all your devices have been offline for three minutes. Reconnecting switches it off. Senders can skip a message with “只给TA留言”. Either member can pause both Lamps in “更多 → 小灯值班”. Ordinary messages allow replies by default, so discuss data sharing before connecting a provider. See the [illustrated guide and model integration examples in Chinese](docs/LAMP.md).
+
 ## Quick start
 
 Use Linux with Node.js 24 LTS and npm. PGlite runs in the server process.
