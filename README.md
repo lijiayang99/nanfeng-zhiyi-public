@@ -2,7 +2,9 @@
 
 <h1 align="center">南风知意</h1>
 <p align="center">两个人的聊天、相册、时光簿和信箱</p>
-<p align="center"><strong>v0.6.32-public.1</strong> · MIT · 只读归档 · React / TypeScript / Node.js</p>
+<p align="center"><a href="https://github.com/lijiayang99/nanfeng-zhiyi-public/releases/latest">下载发布版</a> · MIT · 欢迎共建 · React / TypeScript / Node.js</p>
+
+<p align="center"><a href="https://github.com/lijiayang99/nanfeng-zhiyi-public/actions/workflows/ci.yml"><img src="https://github.com/lijiayang99/nanfeng-zhiyi-public/actions/workflows/ci.yml/badge.svg?branch=main" alt="主分支自动测试"></a></p>
 
 在聊天里约一次湖边散步，把晚霞放进相册，再给未来的两个人写一封信。这个仓库保留了一套可在本机运行的双人网页应用。所有截图来自合成测试，演示账号在你的电脑上生成。
 
@@ -44,4 +46,8 @@ npm start
 | 界面 | 适配手机和电脑，包含字体、主题、头像、壁纸与主屏幕图标 |
 | 可选集成 | 代码含通话、AI、通知、语音转写和短片接口，部分需要独立服务或设备权限。默认演示没有连接托管模型、语音工作机或中转服务器。 |
 
-这是一个冻结版本。欢迎按 [MIT 许可](LICENSE) 自行派生和改造。请阅读 [派生指南](CONTRIBUTING.md) 与 [第三方依赖](THIRD_PARTY_NOTICES.md)。仓库不提供在线账号、代管服务、更新承诺或生产环境配置。
+## 一起维护
+
+遇到问题可以[提问或提出改进](https://github.com/lijiayang99/nanfeng-zhiyi-public/issues/new/choose)。欢迎通过 [Fork](https://github.com/lijiayang99/nanfeng-zhiyi-public/fork) 提交代码、测试和文档。先看[贡献指南](CONTRIBUTING.md)和[协作规范](CODE_OF_CONDUCT.md)。发现安全问题时请[私密报告](https://github.com/lijiayang99/nanfeng-zhiyi-public/security/advisories/new)，不要在公开页面贴出私人对话、账号或服务器日志。
+
+主分支持续接收贡献，已发布的版本可从 [Releases](https://github.com/lijiayang99/nanfeng-zhiyi-public/releases) 下载。仓库采用 [MIT 许可](LICENSE)，依赖项另见[第三方声明](THIRD_PARTY_NOTICES.md)。项目不提供在线账号、托管服务或生产环境配置。
