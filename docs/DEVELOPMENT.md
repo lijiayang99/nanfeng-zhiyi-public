@@ -43,3 +43,16 @@ npm run test:clips
 | `NF_SMALL_DB` | 设为 1 可使用较小的 PGlite 缓冲区配置 |
 
 配置通过进程环境传入。开箱演示无需任何账号密钥。模型、转写、短片工作进程需要自行实现受控接入。本地启动不会自动对接这些服务。
+
+## GitHub 持续集成
+
+[CI 工作流](../.github/workflows/ci.yml) 在面向 main 的 PR 和 main 的每次更新上运行，也可由维护者在 Actions 中手动触发。检查名为 `Verify public demo`。工作流在 GitHub 托管的 Ubuntu 上运行，只读访问仓库内容，不使用部署凭据。不会把代码部署到应用服务器。
+
+本地复现这项检查可依次执行以下命令。较慢的完整浏览器和短片场景仍可单独运行。涉及媒体、通话或跨端状态的改动，请在 PR 中说明额外测试结果。
+
+```sh
+npm ci --ignore-scripts --no-audit --no-fund
+npm run verify
+npm run test:e2e:install
+node --test tests/e2e/chat.scenario.ts
+```

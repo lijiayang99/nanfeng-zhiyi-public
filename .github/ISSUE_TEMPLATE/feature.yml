@@ -1,0 +1,24 @@
+name: 提出改进
+description: 从使用场景说明功能或界面需求
+title: "[建议] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: situation
+    attributes:
+      label: 你想解决什么问题？
+      description: 请使用虚构的例子。这里的内容会公开显示。
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 你希望怎样使用它？
+      description: 可以写下操作步骤和希望看到的结果。
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: 哪些人或数据可能受影响？
+      description: 例如另一位成员是否可见，旧记录是否需要兼容，是否需要撤销。
