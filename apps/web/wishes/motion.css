@@ -1,0 +1,68 @@
+.love-art{display:block;aspect-ratio:260/206;width:100%;pointer-events:none;user-select:none}
+.love-scene{display:block;width:100%;height:100%;overflow:visible;--beat:3.8s}
+.room.leaf .love-scene{--wish-glint:#a6cf85}
+.room.night .love-scene{--wish-glint:#ffdc89}
+.love-scene .love-tail{transform-origin:-29px 71px}
+.love-scene .love-head{transform-origin:0 20px}
+.love-scene .love-blink{transform-origin:0 6px}
+.scene-hug :is(.love-orange,.love-white){transform:translateX(8px)}
+.scene-hug .love-head{transform:rotate(8deg)}
+.scene-hug .love-orange .love-arm{transform:translate(8px,5px) rotate(4deg)}
+.scene-hug .love-white .love-arm{transform:translate(8px,-2px) rotate(-6deg)}
+.scene-kiss .love-orange{transform:translate(25px,-2px) rotate(5deg)}
+.scene-kiss .love-orange .love-head{transform:rotate(9deg)}
+.scene-kiss .love-white .love-head{transform:rotate(-8deg)}
+.scene-kiss .inside{transform:translateY(-11px)}
+.scene-letter .love-plane{transform:translate(131px,24px) rotate(-5deg) scale(.8)}
+.scene-shy .love-white .outside{transform:translate(6px,-34px) rotate(14deg)}
+.scene-shy .love-white .inside{transform:translate(0,-31px) rotate(-16deg)}
+.scene-shy .love-orange .inside{transform:translateY(-14px)}
+.love-scene .heart-2{opacity:.6}
+@media(prefers-reduced-motion:no-preference){
+  .love-art:not(.still) .love-scene *{animation-duration:var(--beat);animation-iteration-count:infinite;animation-timing-function:cubic-bezier(.42,0,.25,1)}
+  .love-art:not(.still) .love-tail{animation-name:love-swish}
+  .love-art:not(.still) .love-white .love-tail{animation-delay:-1.1s}
+  .love-art:not(.still) .love-star{animation-name:love-glint;animation-duration:1.9s}
+  .love-art:not(.still) .love-star.even{animation-delay:-.82s}
+  .love-art:not(.still) .love-main-heart{animation-name:love-throb}
+  .love-art:not(.still) .love-rise{animation-name:love-up}
+  .love-art:not(.still) .heart-1{animation-delay:-.42s}
+  .love-art:not(.still) .heart-2{animation-delay:-.75s}
+  .love-art:not(.still) .love-glow{animation-name:love-flush}
+  .love-art:not(.still) .scene-hug :is(.love-orange,.love-white){animation-name:love-cuddle}
+  .love-art:not(.still) .scene-hug .love-head{animation-name:love-nuzzle}
+  .love-art:not(.still) .scene-hug .love-arm{animation-name:love-reach}
+  .love-art:not(.still) .love-kiss{animation-name:love-kiss}
+  .love-art:not(.still) .scene-kiss .love-orange{animation-name:love-peck}
+  .love-art:not(.still) .scene-kiss .love-white .love-head{animation-name:love-lean}
+  .love-art:not(.still) .scene-kiss .love-paw.inside{animation-name:love-lift}
+  .love-art:not(.still) .scene-letter :is(.love-orange,.love-white){animation-name:love-pop}
+  .love-art:not(.still) .scene-letter .love-white{animation-delay:-.23s}
+  .love-art:not(.still) .scene-letter .love-plane{animation-name:love-fly}
+  .love-art:not(.still) .scene-letter .love-mail{animation-name:love-fold}
+  .love-art:not(.still) :is(.scene-letter,.scene-shy) .love-blink{animation-name:love-blink}
+  .love-art:not(.still) .scene-shy .love-white .outside{animation-name:love-hide}
+  .love-art:not(.still) .scene-shy .love-white .inside{animation-name:love-peek}
+  .love-art:not(.still) .scene-shy .love-head{animation-name:love-bashful}
+  .love-art:not(.still) .love-flower{animation-name:love-offer;transform-origin:2px 38px}
+}
+@keyframes love-swish{0%,100%{transform:rotate(-8deg)}24%,68%{transform:rotate(12deg)}48%{transform:rotate(-3deg)}}
+@keyframes love-glint{0%,100%{transform:scale(.55) rotate(-12deg);opacity:.4}50%{transform:scale(1.14) rotate(6deg);opacity:1}}
+@keyframes love-throb{0%,100%{transform:translateY(7px) scale(.78)}32%{transform:scale(1.31) rotate(-7deg)}43%{transform:scale(.99)}53%{transform:scale(1.15) rotate(6deg)}80%{transform:scale(1)}}
+@keyframes love-up{0%,19%{transform:translateY(38px) scale(.15);opacity:0}39%{transform:scale(1.18);opacity:1}57%{opacity:1}81%,100%{transform:translateY(-22px) scale(.5);opacity:0}}
+@keyframes love-flush{0%,100%{opacity:.48}35%,70%{opacity:1}}
+@keyframes love-cuddle{0%,100%{transform:translate(-3px,0)}10%{transform:translate(-4px,2px)}32%{transform:translate(10px,-3px)}43%,78%{transform:translate(8px,0)}60%{transform:translate(9px,-2px)}}
+@keyframes love-nuzzle{0%,100%{transform:rotate(-4deg)}32%,70%{transform:rotate(9deg)}51%{transform:rotate(5deg) translateY(3px)}}
+@keyframes love-reach{0%,100%{transform:translate(1px,3px) rotate(19deg)}32%,75%{transform:translate(15px,-1px) rotate(-8deg)}51%{transform:translate(13px,2px) rotate(1deg)}}
+@keyframes love-peck{0%,100%{transform:translateX(-4px) rotate(-5deg)}13%{transform:translate(-6px,3px) rotate(-8deg)}34%,50%{transform:translate(26px,-3px) rotate(5deg)}61%{transform:translate(12px,0)}73%{transform:translate(23px,-2px) rotate(5deg)}}
+@keyframes love-lean{0%,20%,100%{transform:rotate(3deg)}39%,73%{transform:translate(-3px,-3px) rotate(-9deg)}57%{transform:rotate(-3deg)}}
+@keyframes love-lift{0%,100%{transform:translateY(3px)}37%,75%{transform:translate(-6px,-12px) rotate(15deg)}}
+@keyframes love-pop{0%,100%{transform:translateY(20px) rotate(-5deg)}30%{transform:translateY(-8px) rotate(6deg)}48%,78%{transform:translateY(2px) rotate(3deg)}60%{transform:translateY(-3px)}}
+@keyframes love-fly{0%,9%{transform:translate(23px,68px) rotate(-15deg) scale(.32);opacity:0}25%{opacity:1}50%{transform:translate(130px,26px) rotate(14deg) scale(.85);opacity:1}73%{opacity:1}89%,100%{transform:translate(229px,14px) rotate(-15deg) scale(.45);opacity:0}}
+@keyframes love-fold{0%,100%{transform:rotate(-2deg)}37%{transform:translateY(-3px) rotate(1deg)}70%{transform:rotate(.5deg)}}
+@keyframes love-blink{0%,23%,29%,73%,79%,100%{transform:scaleY(1)}26%,76%{transform:scaleY(.12)}}
+@keyframes love-hide{0%,100%{transform:translate(-3px,-11px) rotate(-15deg)}29%,76%{transform:translate(5px,-38px) rotate(7deg)}}
+@keyframes love-peek{0%,100%{transform:translate(1px,-11px)}30%,47%,76%{transform:translateY(-37px) rotate(-10deg)}60%{transform:translate(3px,-19px) rotate(-16deg)}}
+@keyframes love-bashful{0%,100%{transform:rotate(-5deg)}30%,74%{transform:translateY(6px) rotate(4deg)}60%{transform:translateY(-2px) rotate(2deg)}}
+@keyframes love-offer{0%,100%{transform:translate(14px,6px) rotate(17deg)}37%,77%{transform:rotate(-9deg)}56%{transform:rotate(-3deg)}}
+@keyframes love-kiss{0%,24%,57%,64%,96%,100%{opacity:0;transform:scale(.2)}36%,76%{opacity:1;transform:scale(1.18)}50%,88%{opacity:.85;transform:translate(6px,-23px) scale(.75)}}

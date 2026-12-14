@@ -1,0 +1,38 @@
+{
+  "name": "nan-feng-zhi-yi",
+  "private": true,
+  "version": "0.6.32",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "vite build apps/web --outDir ../../dist --emptyOutDir",
+    "typecheck": "tsc --noEmit",
+    "start": "node apps/server/main.ts",
+    "test": "node --test",
+    "test:e2e": "npm run build && node --test --test-concurrency=1 tests/e2e/call-recovery.scenario.ts tests/e2e/chat.scenario.ts tests/e2e/mobile.scenario.ts tests/e2e/paste.scenario.ts tests/e2e/r2.scenario.ts tests/e2e/lan.scenario.ts tests/e2e/warmth.scenario.ts tests/e2e/session.scenario.ts tests/e2e/pairing.scenario.ts tests/e2e/library.scenario.ts tests/e2e/navigation.scenario.ts tests/e2e/notification.scenario.ts tests/e2e/three.scenario.ts tests/e2e/archive.scenario.ts tests/e2e/archive-search.scenario.ts tests/e2e/lamp-pause.scenario.ts tests/e2e/text-outbox.scenario.ts tests/e2e/album-order.scenario.ts tests/e2e/photo-back.scenario.ts tests/e2e/perspectives.scenario.ts tests/e2e/treasures.scenario.ts tests/e2e/scroll-frame.scenario.ts tests/e2e/wishes.scenario.ts tests/e2e/photo-sets.scenario.ts tests/e2e/wallpaper.scenario.ts tests/e2e/ideas.scenario.ts tests/e2e/today.scenario.ts tests/e2e/mail.scenario.ts tests/e2e/mail-privacy.scenario.ts tests/e2e/short-video-reading.scenario.ts tests/e2e/short-video-send.scenario.ts tests/e2e/voice-words.scenario.ts",
+    "test:clips": "node --test --test-concurrency=1 tests/short-video.scenario.ts tests/video-source.scenario.ts tests/video-processor.scenario.ts tests/video-daemon.scenario.ts tests/video-sending.scenario.ts tests/video-two-phones.scenario.ts",
+    "test:e2e:install": "PLAYWRIGHT_BROWSERS_PATH=node_modules/.cache/ms-playwright playwright-core install chromium --only-shell",
+    "tls:dev": "node scripts/dev-tls.ts",
+    "verify": "npm run typecheck && npm run build && npm test"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sharp": "^0.35.6",
+    "ws": "^8.23.2"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/ws": "^8.18.2",
+    "playwright-core": "^1.66.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
+  },
+  "license": "MIT",
+  "description": "Two-person chat and shared journal · local demonstration"
+}

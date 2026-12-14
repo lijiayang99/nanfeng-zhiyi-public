@@ -1,0 +1,105 @@
+import assert from 'node:assert/strict';
+import { readdir } from 'node:fs/promises';
+import { test } from 'node:test';
+import sharp from 'sharp';
+import { sweepAlbum } from '../apps/server/main.ts';
+import type { AlbumPage, AlbumPhoto } from '../packages/contracts/album.ts';
+import type { Moment } from '../packages/contracts/moments.ts';
+import { boot } from './helpers.ts';
+
+test('独立相册鉴权、媒体校验、重复上传、两端同步及移除后回忆引用释放', {timeout: 30_000}, async t => {
+  const app = await boot();
+  t.after(app.cleanup);
+  const [a,b] = await Promise.all(app.accounts.map(app.login));
+  const socket = app.connect(b);
+  await socket.open();
+  const id = crypto.randomUUID();
+  const image = await sharp({create:{width:20,height:10,channels:3,background:'#2890c0'}}).png()
+    .withMetadata({exif:{IFD0:{Make:'synthetic-camera'}}}).toBuffer();
+  const second = await sharp({create:{width:24,height:10,channels:3,background:'#a623c9'}}).png().toBuffer();
+  const put = (cookie: string, key: string = id, raw = image) => app.call('room/album/' + key,
+    {cookie,method:'PUT',raw,contentType:'image/png'});
+  const get = (cookie: string, key: string = id) => app.call('room/album/' + key,{cookie});
+  const remove = (cookie: string, key: string = id) => app.call('room/album/' + key,{cookie,method:'DELETE'});
+  const album = async (cookie: string, qs = '') => {
+    const response = await app.call('room/album' + qs,{cookie});
+    assert.equal(response.status, 200);
+    assert.equal(response.headers.get('cache-control'), 'no-store');
+    return response.body as AlbumPage;
+  };
+  const pending = await app.call('room/attachments?kind=image',{cookie:a,method:'POST',raw:image,contentType:'image/png'});
+  assert.equal(pending.status,201);
+  const attachmentId = (pending.body as {attachment:{id:string}}).attachment.id;
+  const post = await app.call('room/messages',{cookie:a,method:'POST',
+    input:{attachmentId,clientMessageId:crypto.randomUUID(),replyPolicy:'human-only'}});
+  assert.equal(post.status,201);
+  await socket.next(event => event.type==='message');
+  assert.deepEqual(await album(b),{photos:[],more:false});
+  assert.equal((await app.call('room/album')).status,401);
+  assert.equal((await get('')).status,401);
+  assert.equal((await put('')).status,401);
+  assert.equal((await remove('')).status,401);
+  assert.equal((await app.call('room/album?before_id='+id,{cookie:a})).status,400);
+  assert.equal((await app.call('room/album?uploader_id=c',{cookie:a})).status,400);
+  assert.equal((await put(a,id,Buffer.from('fake'))).status,415);
+  const wsAlbum = () => socket.next(event => event.type==='album');
+  const uploads = await Promise.all([put(a),put(a)]);
+  assert.deepEqual(uploads.map(result=>result.status).sort(),[200,201]);
+  await wsAlbum();
+  const first = (uploads[0].body as {photo:AlbumPhoto}).photo;
+  assert.deepEqual(uploads[1].body,{photo:first});
+  assert.equal(first.id,id);
+  assert.equal((await put(a,id,second)).status,409);
+  assert.equal((await put(b)).status,409);
+  assert.equal((await get(a,attachmentId)).status,404);
+  assert.equal((await app.call('room/attachments/'+id,{cookie:b})).status,404);
+  const response = await get(b);
+  assert.equal(response.status,200);
+  assert.equal(response.headers.get('cache-control'),'private, no-store');
+  assert.equal((await sharp(response.body as Buffer).metadata()).exif,undefined);
+  assert.deepEqual(await album(a,'?uploader_id=b'),{photos:[],more:false});
+  assert.deepEqual(await album(b,'?uploader_id=a'),{photos:[first],more:false});
+  const before = new URLSearchParams({before_at:first.createdAt,before_id:first.id});
+  assert.deepEqual(await album(a,'?'+before),{photos:[],more:false});
+
+  const save = (cookie: string, input: unknown) => app.call('room/moments',{cookie,method:'PUT',input});
+  const memory = {kind:'memory',date:'2026-01-02',title:'第一条合成回忆',body:'',sourceSeqs:[1],albumPhotoIds:[id]};
+  assert.equal((await save(a,{...memory,albumPhotoIds:[attachmentId]})).status,409);
+  const saved = await save(a,memory);
+  assert.equal(saved.status,200);
+  const [item] = saved.body as Moment[];
+  assert.deepEqual(item.sources,[{seq:1,photo:attachmentId}]);
+  assert.deepEqual(item.albumPhotoIds,[id]);
+  assert.equal((await save(b,{...memory,title:'第二条合成回忆',sourceSeqs:[]})).status,200);
+  const oldEdit = await save(a,{id:item.id,revision:item.revision,date:item.date,title:item.title,body:'旧表单编辑',kind:'memory'});
+  assert.equal(oldEdit.status,200);
+  assert.deepEqual((oldEdit.body as Moment[]).find(row=>row.id===item.id)?.albumPhotoIds,[id]);
+
+  assert.equal((await remove(b)).status,200);
+  await wsAlbum();
+  assert.equal((await remove(b)).status,200);
+  assert.deepEqual(await album(a),{photos:[],more:false});
+  assert.equal((await put(a)).status,409);
+  assert.equal((await get(b)).status,200);
+  const cutoff = new Date(Date.now()+60_000);
+  await sweepAlbum(app.store(),app.media,cutoff);
+  assert.equal((await get(a)).status,200);
+  assert.equal((await save(a,memory)).status,409);
+  assert.equal((await readdir(app.media.root)).length,2);
+  const rows = (await app.call('room/moments',{cookie:b})).body as Moment[];
+  const detach = async ({id,revision,date,title,body,kind}:Moment) =>
+    save(b,{id,revision,date,title,body,kind,albumPhotoIds:[]});
+  assert.equal((await detach(rows[0])).status,200);
+  await sweepAlbum(app.store(),app.media,cutoff);
+  assert.equal((await get(a)).status,200);
+  assert.equal((await detach(rows[1])).status,200);
+  assert.equal((await get(a)).status,404);
+  await sweepAlbum(app.store(),app.media,cutoff);
+  assert.equal((await readdir(app.media.root)).length,1);
+  assert.equal((await app.call('room/attachments/'+attachmentId,{cookie:b})).status,200);
+  assert.equal((await put(a)).status,409);
+  assert.deepEqual((await app.store().history(null,null)).messages.map(m=>m.seq),[1]);
+  assert.deepEqual(await app.store().readStatus([1]),[]);
+  await assert.rejects(socket.next(event => event.type==='album',125),{message:/timed out/});
+  await socket.close();
+});

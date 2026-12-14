@@ -1,0 +1,47 @@
+.room{grid-template-rows:minmax(0,1fr)}
+.room .chat,.business-page{grid-area:1/-2/2/-1;min-width:0}
+.chat[inert]{visibility:hidden;pointer-events:none}
+.business-page{position:relative;isolation:isolate;display:flex;flex-direction:column;background:var(--paper);overflow:hidden}
+.business-page>header{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;padding:max(9px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 9px max(12px,env(safe-area-inset-left));border-bottom:1px solid var(--line)}
+.business-page h1{text-align:center;letter-spacing:.08em;font:600 1.12rem/1.6 var(--serif);overflow-wrap:anywhere}
+.page-scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior-x:contain;overscroll-behavior-y:none;outline:none;scrollbar-width:thin}
+.page-content{
+  max-width:800px;margin:0 auto;
+  padding:20px max(clamp(14px,3vw,28px),env(safe-area-inset-right))
+    max(32px,env(safe-area-inset-bottom)) max(clamp(14px,3vw,28px),env(safe-area-inset-left));
+}
+.page-us .page-content,.page-moments .page-content{max-width:700px}
+.room .rail-settings,.menu-profile,.us-link strong{display:flex;align-items:center;gap:11px}
+.rail-settings{margin-top:auto;border-top:1px solid var(--line);min-height:52px;color:var(--muted)}
+.menu-profile{padding:4px 10px 14px}
+.menu hr{border:none;border-top:1px solid var(--line);margin:8px}
+.source-return{font-size:.85rem;color:var(--accent);background:var(--field);padding:8px}
+.peer-greet {align-self:flex-start;flex:none}
+.greetings{display:grid;gap:10px}
+.together{text-align:center}
+.us-art{background:var(--soft) url('../art/dusk.webp') center 60%/cover;height:clamp(145px,26dvh,265px);border-radius:24px}
+.together .pair{margin-top:-32px}
+.together h2{font:600 1.35rem/1.6 var(--serif);letter-spacing:.1em;margin:10px 0 0}
+.together .caption{margin:0 0 12px;min-height:40px}
+.us-greet{display:block;margin:0 auto 26px;color:var(--ink);background:var(--soft);padding:12px 24px;border-radius:24px}
+.us-greet svg,.us-link strong svg:first-child{color:var(--accent)}
+.us-link{display:block;width:100%;text-align:left;background:var(--field);border:1px solid var(--line);border-radius:20px;padding:16px 18px;margin-top:12px}
+.us-link strong{font:600 1.05rem/1.8 var(--serif);letter-spacing:.06em}
+.us-link strong svg:last-child{margin-left:auto;color:var(--muted)}
+.us-link small{display:block;margin-top:7px;color:var(--muted);line-height:1.7;overflow-wrap:anywhere}
+.us-film{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:10px}
+.us-film img{aspect-ratio:1;object-fit:cover;width:100%;border-radius:9px}
+@media (hover:hover){.us-link:hover{border-color:var(--accent)}}
+.viewer-locate{position:fixed;left:50%;transform:translateX(-50%);bottom:max(25px,env(safe-area-inset-bottom));background:#281f22d9;color:white;border-radius:22px;padding:12px 19px}
+.reedit textarea{border-radius:14px;background:var(--field);color:var(--ink);width:100%;padding:14px;margin:9px 0;border:1px solid var(--line);resize:vertical}
+.reedit .primary{width:100%}
+.history-window article{border-bottom:1px solid var(--line);padding:14px;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.history-window [aria-current=true]{background:var(--soft)}
+.history-window small{display:block;color:var(--muted);margin-bottom:7px}
+.history-window img{border-radius:12px;object-fit:cover}
+.history-window audio{max-width:100%}
+
+.leave-chat {display:grid;gap:12px;text-align:center}
+.sheet .leave-chat h3 {margin:4px 0 0}
+.leave-chat p {font-size:.92rem;line-height:1.65;color:var(--muted);margin-bottom:6px}
+.sheet-resume {flex:none;min-height:44px;background:var(--soft);color:var(--ink);font-weight:600}

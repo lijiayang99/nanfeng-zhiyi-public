@@ -1,0 +1,7 @@
+.push-panel { margin: 12px 0; padding: 12px 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--field); }
+.push-panel > div { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.push-panel strong { font-weight: 600; font-size: .95rem; }
+.push-panel button { min-height: 44px; padding: 0 17px; color: var(--ink); border-radius: 14px; background: var(--soft); font-size: .9rem; }
+.push-panel p { margin: 6px 0 0; color: var(--muted); line-height: 1.65; font-size: .83rem; }
+.push-panel .push-probe { width: 100%; margin-top: 10px; font-weight: 600; }
+.push-panel button:disabled { opacity: .6; }

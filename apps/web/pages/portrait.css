@@ -1,0 +1,50 @@
+.portrait.portrait-photo {
+  background-image: none;
+  object-fit: cover;
+}
+.portrait-picker {
+  display: grid;
+  gap: .7rem;
+  margin-bottom: 1.25rem;
+}
+.portrait-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .55rem;
+}
+.portrait-photo-settings .faces {
+  margin-bottom: .75rem;
+}
+.portrait-crop {
+  display: grid;
+  gap: .6rem;
+  padding: .85rem;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--field);
+}
+.portrait-crop canvas {
+  display: block;
+  justify-self: center;
+  width: min(100%, 184px);
+  height: auto;
+  border-radius: 50%;
+  background: #ffdfc5;
+  cursor: grab;
+  touch-action: none;
+}
+.portrait-crop canvas:active {
+  cursor: grabbing;
+}
+.portrait-crop label {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr);
+  align-items: center;
+  gap: .5rem;
+  min-height: 33px;
+}
+.portrait-crop input {
+  width: 100%;
+  accent-color: var(--accent);
+}

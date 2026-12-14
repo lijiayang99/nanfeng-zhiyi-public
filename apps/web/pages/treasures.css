@@ -1,0 +1,19 @@
+.treasures { max-width: 42rem; margin: auto; padding-bottom: 1rem; }
+.treasure-entry {
+  margin-bottom: .85rem;
+  padding: .9rem 1rem .6rem;
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: 1.15rem;
+  overflow-wrap: anywhere;
+}
+.treasure-link { display: grid; gap: .55rem; width: 100%; text-align: left; line-height: 1.6; }
+.treasure-link span { white-space: pre-wrap; }
+.treasure-entry small, .treasure-decision p { color: var(--muted); line-height: 1.7; }
+.treasure-entry footer {
+  display: flex; gap: .5rem; flex-wrap: wrap; align-items: center;
+  justify-content: space-between; margin-top: .6rem; min-height: 44px;
+  border-top: 1px solid var(--line);
+}
+.treasure-entry footer button { min-height: 44px; font-size: .9rem; }
+.treasure-decision p { margin: .5rem 0 1rem; }

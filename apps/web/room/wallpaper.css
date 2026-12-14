@@ -1,0 +1,33 @@
+.wallpaper-layer { position:absolute; inset:0; z-index:-1; overflow:hidden; pointer-events:none; background:var(--paper); }
+.wallpaper-layer img { width:100%; height:100%; object-fit:cover; object-position:center; }
+.wallpaper-layer[data-wallpaper="photo"]::after {
+  content:""; position:absolute; inset:0; background:var(--paper); opacity:.63;
+}
+.wallpaper-layer[data-wallpaper="mist"] {
+  background:radial-gradient(ellipse at 14% 5%,var(--field),transparent 65%),
+    radial-gradient(ellipse at 97% 76%,var(--soft),transparent 63%), var(--paper);
+}
+.wallpaper-layer[data-wallpaper="dusk"] {
+  background:radial-gradient(ellipse at 53% -10%,var(--soft),transparent 60%),
+    radial-gradient(ellipse at 6% 105%,var(--own),transparent 55%), var(--paper);
+}
+.wall.custom-wallpaper::before { display:none; }
+.room .wall.custom-wallpaper :is(.date span,.call-event > :is(button,span),.older,.jump,.timeline .meta,.context-feedback,.archive-system p,.pending small,.pending button) {
+  background:var(--paper); color:var(--ink); border-radius:14px;
+}
+.wall.custom-wallpaper .empty-chat :is(h2,p) { background:var(--paper); border-radius:14px; padding:4px 9px; }
+.wallpaper-settings { margin:18px 0; display:grid; gap:10px; }
+.wallpaper-settings :is(h3,p) { margin:0; }
+.wallpaper-scopes,.wallpaper-choices,.wallpaper-actions { display:flex; flex-wrap:wrap; gap:7px; }
+.wallpaper-scopes button,.wallpaper-choices button,.wallpaper-actions button { min-height:44px; }
+.wallpaper-settings button[aria-pressed="true"] { outline:2px solid var(--accent); outline-offset:1px; }
+.wallpaper-preview {
+  position:relative; isolation:isolate; overflow:hidden; display:grid; gap:10px; min-height:110px;
+  align-content:center; padding:13px; border:1px solid var(--line); border-radius:16px;
+  background:var(--paper); color:var(--ink);
+}
+.wallpaper-preview .bubble { padding:6px 10px; }
+.wallpaper-preview .mine { justify-self:end; background:var(--own); }
+.wallpaper-picker { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; }
+.wallpaper-picker button { aspect-ratio:1; min-width:0; min-height:44px; overflow:hidden; border-radius:9px; }
+.wallpaper-picker img { width:100%; height:100%; object-fit:cover; }

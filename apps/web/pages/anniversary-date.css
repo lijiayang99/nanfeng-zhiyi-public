@@ -1,0 +1,33 @@
+.anniversary-lunar {
+  color: var(--muted);
+  font-size: .8rem;
+  line-height: 1.5;
+  letter-spacing: normal;
+}
+
+.anniversary-dates {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px .6em;
+  min-width: 0;
+}
+
+.together .anniversary-caption {
+  display: inline-flex;
+  align-items: center;
+  gap: .45em;
+}
+
+.anniversary-caption .anniversary-dates {
+  display: flex;
+  justify-content: center;
+  font-size: .8rem;
+  letter-spacing: normal;
+  line-height: 1.5;
+}
+
+.calendar .anniversary-lunar:not(:empty) {
+  display: block;
+  margin-top: .4rem;
+}

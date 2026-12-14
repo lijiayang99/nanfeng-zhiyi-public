@@ -1,0 +1,14 @@
+.ideas { max-width: 42rem; margin: auto; padding-bottom: 1rem; }
+.idea-entry {
+  margin-bottom: .85rem;
+  padding: .9rem 1rem .55rem;
+  border-radius: 1.15rem;
+  border: 1px solid var(--line);
+  background: var(--field);
+  overflow-wrap: anywhere;
+}
+.idea-link { display: grid; width: 100%; gap: .5rem; text-align: left; line-height: 1.6; }
+.idea-link span { white-space: pre-wrap; }
+.idea-entry small, .idea-decision p { color: var(--muted); line-height: 1.7; }
+.idea-undo { min-height: 44px; width: 100%; text-align: right; font-size: .9rem; }
+.idea-decision p { margin: .5rem 0 1rem; }

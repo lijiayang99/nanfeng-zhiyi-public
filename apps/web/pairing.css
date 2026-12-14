@@ -1,0 +1,22 @@
+input.initials { text-transform:uppercase; letter-spacing:.09em; }
+.shared-login {
+  display:grid; gap:12px; min-width:0; padding:15px;
+  grid-template-columns:minmax(0,1fr); border-radius:20px;
+  border:1px solid var(--line); background:linear-gradient(145deg,var(--field),var(--paper));
+}
+.shared-title,.initials-row span { display:flex; align-items:center; gap:8px; }
+.shared-title svg { color:var(--accent); }
+.sheet .shared-title h3 { margin:0; }
+.shared-login p { margin:0; color:var(--muted); font-size:.82rem; line-height:1.65; }
+.shared-login p[role=alert] { color:var(--accent); }
+.shared-login p[role=status] { color:var(--ink); }
+.initials-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.initials-row span { justify-content:center; margin-bottom:6px; }
+.shared-login input {
+  background:var(--field); border:1px solid var(--line); color:var(--ink); width:100%; min-width:0;
+  padding:10px 12px; border-radius:14px; font-size:16px; line-height:1.5;
+}
+.shared-login .initials { background:var(--soft); text-align:center; font-weight:600; }
+.shared-secret { position:relative; }
+.shared-secret input { padding-right:42px; }
+.shared-secret button { position:absolute; inset:0 0 0 auto; width:42px; color:var(--muted); }

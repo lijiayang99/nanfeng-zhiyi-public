@@ -1,0 +1,28 @@
+.voice-words {
+  background: var(--soft);
+  color: var(--ink);
+  border-radius: 14px;
+  padding: 7px 0;
+}
+.voice-words small, .voice-words p {
+  display: block;
+  margin: 0;
+  padding: 2px 12px;
+  font-size: .82rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.voice-words button:disabled { opacity: .65; }
+.voice-words .voice-words-text {
+  max-height: 28vh;
+  max-height: 28dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  user-select: text;
+  -webkit-user-select: text;
+  padding-block: 6px;
+  color: var(--ink);
+  font-size: 1rem;
+}

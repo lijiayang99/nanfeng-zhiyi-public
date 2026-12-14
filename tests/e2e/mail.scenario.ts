@@ -1,0 +1,247 @@
+import assert from 'node:assert/strict';
+import {test} from 'node:test';
+import type {Page,WebSocketRoute} from 'playwright-core';
+import {loadAssets} from '../../apps/server/main.ts';
+import {beijingTime} from '../../packages/contracts/mail.ts';
+import {boot} from '../helpers.ts';
+import {launch} from './browser.ts';
+
+const button=(p:Page,name:string)=>p.getByRole('button',{name,exact:true});
+const click=(p:Page,name:string)=>button(p,name).click();
+async function visit(p:Page){
+  await click(p,'打开我们');
+  await click(p,'双人信箱');
+  await p.locator('.mail-home').waitFor();
+}
+test('双人信箱 · 草稿与丢回执核对、屏蔽提前读取、取消、断线到期重进、个人站内提醒', {timeout:65000},async t=>{
+  let offset=0;
+  const now=()=>Date.now()+offset;
+  const app=await boot({assets:await loadAssets(),now});
+  const browser=await launch();
+  t.after(async()=>{await browser.close();await app.cleanup();});
+  const cookie=await app.login(app.accounts[0]);
+  assert.equal((await app.call('room/anniversary',{cookie,method:'PUT',
+    input:{date:beijingTime(now()).slice(0,10),revision:0}})).status,200);
+  const errors:string[]=[];
+  let live:WebSocketRoute|undefined,disconnected=false,push=0;
+  const [a,b]=await Promise.all(app.accounts.map(async(account,index)=>{
+    const page=await browser.newPage({viewport:index?{width:1280,height:800}:{width:320,height:650},timezoneId:'America/Los_Angeles'});
+    page.setDefaultTimeout(6000);
+    page.on('pageerror',e=>errors.push(e.message));
+    await page.addInitScript(()=>{Notification.requestPermission=()=>{throw Error('unexpected permission');};});
+    page.on('request',req=>{if(req.method()!=='GET'&&req.url().includes('/push'))push++;});
+    if(index)await page.routeWebSocket(u=>u.host===new URL(app.origin).host&&u.pathname==='/ws',async route=>{
+      if(disconnected){await route.close({code:1001});return;}
+      live=route;route.connectToServer();
+    });
+    await page.goto(app.origin);
+    await page.getByLabel('账号',{exact:true}).fill(account.login);
+    await page.getByLabel('密码',{exact:true}).fill(account.password);
+    await click(page,'登录');
+    await page.getByText('已连接',{exact:true}).waitFor();
+    await visit(page);
+    await button(page,'开启我的站内提醒').waitFor();
+    return page;
+  }));
+  await click(a,'开启我的站内提醒');
+  await button(a,'知道了').waitFor();
+  await click(a,'关闭');
+  await click(a,'纪念日提醒 · 去信箱看看');
+  await click(a,'知道了');
+  await button(a,'关闭我的站内提醒').waitFor();
+  assert.equal(await button(b,'知道了').count(),0);
+  await click(a,'关闭我的站内提醒');
+  await button(a,'开启我的站内提醒').waitFor();
+  assert.equal(push,0);
+  let puts=0;
+  await a.route('**/api/me/mail',async route=>{
+    if(route.request().method()!=='PUT'||++puts!==1)return route.continue();
+    await route.fetch();
+    await route.abort();
+  });
+  const body='合成抬头看看月亮';
+  await click(a,'写信');
+  await a.getByLabel('信件正文').fill(body);
+  await a.goBack();
+  await click(a,'继续写信');
+  assert.equal(await a.getByLabel('信件正文').inputValue(),body);
+  await click(a,'核对信件');
+  assert.equal(await b.locator('.mail-link').count(),0);
+  assert.equal(puts,0);
+  await click(a,'确认立即投递');
+  await click(a,'核对投递回执');
+  await a.locator('.mail-link').waitFor();
+  await b.locator('.mail-link').click();
+  await b.getByText(body,{exact:true}).waitFor();
+  await click(b,'回到信箱');
+  assert.equal(puts,1);
+  const timed=async(text:string)=>{
+    await click(a,'写信');
+    await a.getByLabel('信件正文').fill(text);
+    await a.getByLabel('定时投递').check();
+    await a.getByLabel('投递时间（北京时间）').fill(beijingTime(now()+120000));
+    assert.equal(await a.locator('.mail-paper').evaluate(el=>el.scrollWidth<=el.clientWidth),true);
+    await click(a,'核对信件');
+    await click(a,'确认定时投递');
+    await button(a,'取消投递').waitFor();
+    assert.equal(await a.getByText(text,{exact:true}).count(),0);
+    assert.equal(await b.locator('.mail-link').count(),1);
+  };
+  await timed('合成取消信');
+  await click(a,'取消投递');
+  await click(a,'确认取消投递');
+  await button(a,'取消投递').waitFor({state:'detached'});
+  const sealed='合成明天见';
+  await timed(sealed);
+  assert.ok(live);
+  disconnected=true;
+  await b.context().setOffline(true);
+  await live.close({code:1001});
+  await b.getByText('重新连接后会核对信件和提醒。').waitFor();
+  offset=180000;
+  await a.evaluate(()=>window.dispatchEvent(new Event('focus')));
+  await a.locator('.mail-link').nth(1).waitFor();
+  assert.equal(await button(a,'取消投递').count(),0);
+  disconnected=false;
+  await b.context().setOffline(false);
+  await b.locator('.mail-link').nth(1).waitFor({timeout:12000});
+  assert.equal(await b.locator('.mail-link').count(),2);
+  await b.locator('.mail-link').first().click();
+  await b.getByText(sealed,{exact:true}).waitFor();
+  assert.equal(puts,3);
+  assert.deepEqual(errors,[]);
+});
+
+test('旧浏览器不截断长稿，错信回执和伪造确认不能清稿，未落库只由本人重试同一编号', {timeout:30000},async t=>{
+  const app=await boot({assets:await loadAssets()});
+  const browser=await launch();
+  t.after(async()=>{await browser.close();await app.cleanup();});
+  const page=await browser.newPage({viewport:{width:650,height:320}});
+  page.setDefaultTimeout(5000);
+  const errors:string[]=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  await page.addInitScript(()=>Reflect.deleteProperty(String.prototype,'isWellFormed'));
+  await page.goto(app.origin);
+  await page.getByLabel('账号',{exact:true}).fill(app.accounts[0].login);
+  await page.getByLabel('密码',{exact:true}).fill(app.accounts[0].password);
+  await click(page,'登录');
+  await page.getByText('对方不在线',{exact:true}).waitFor();
+  await visit(page);
+  await click(page,'写信');
+  const text=page.getByLabel('信件正文');
+  const long='初'.repeat(1999)+'😺不能丢掉后半段';
+  await text.fill(long);
+  assert.equal(await text.inputValue(),long);
+  assert.equal(await button(page,'核对信件').isDisabled(),true);
+  const short='合成完整保留 😺';
+  await text.fill(short);
+  await click(page,'核对信件');
+  const keys:string[]=[];
+  await page.route('**/api/me/mail',async route=>{
+    if(route.request().method()!=='PUT')return route.continue();
+    keys.push(route.request().postDataJSON().requestId);
+    if(keys.length>1)return route.continue();
+    await route.fulfill({json:{requestId:crypto.randomUUID(),status:'sent',id:crypto.randomUUID(),deliverAt:Date.now()}});
+  });
+  await page.route('**/api/me/mail/receipt',async route=>{
+    await route.fulfill({json:{requestId:route.request().postDataJSON().requestId,status:'pending',id:crypto.randomUUID(),deliverAt:Date.now()}});
+  },{times:1});
+  await click(page,'确认立即投递');
+  await click(page,'核对投递回执');
+  await click(page,'核对投递回执');
+  await page.getByText(short,{exact:true}).waitFor();
+  assert.equal(keys.length,1);
+  await click(page,'同一编号重试');
+  await page.locator('.mail-link').waitFor();
+  assert.equal(keys.length,2);
+  assert.equal(keys[0],keys[1]);
+  await page.locator('.mail-link').click();
+  await page.getByText(short,{exact:true}).waitFor();
+  assert.deepEqual(errors,[]);
+});
+
+test('长信箱按来往筛选，展开更多后读信返回原条目，提醒可见', {timeout:30000}, async t=>{
+  const app=await boot({assets:await loadAssets()});
+  const browser=await launch();
+  t.after(async()=>{await browser.close();await app.cleanup();});
+  const a=await app.login(app.accounts[0]);
+  const b=await app.login(app.accounts[1]);
+  async function post(cookie:string,i:number,schedule:string|null=null){
+    const input={requestId:crypto.randomUUID(),text:'合成正文 '+i,schedule};
+    assert.equal((await app.call('me/mail',{method:'PUT',cookie,input})).status,200);
+  }
+  for(let i=0;i<25;i++)await post(b,i);
+  await post(a,30);
+  await post(a,31,beijingTime(Date.now()+3600000));
+  const page=await browser.newPage({viewport:{width:320,height:580},hasTouch:true});
+  page.setDefaultTimeout(4500);
+  await page.goto(app.origin);
+  await page.getByLabel('账号',{exact:true}).fill(app.accounts[0].login);
+  await page.getByLabel('密码',{exact:true}).fill(app.accounts[0].password);
+  await click(page,'登录');
+  await visit(page);
+  await click(page,'定时');
+  assert.equal(await page.locator('.mail-row').count(),1);
+  await click(page,'寄出');
+  assert.equal(await page.locator('.mail-link').count(),1);
+  await click(page,'收到');
+  assert.equal(await page.locator('.mail-link').count(),20);
+  await click(page,'查看更多信件');
+  assert.equal(await page.locator('.mail-link').count(),25);
+  const last=page.locator('.mail-link').last();
+  await last.click();
+  await page.getByText('合成正文 0',{exact:true}).waitFor();
+  await post(b,42);
+  await click(page,'回到信箱');
+  await page.locator('.mail-link').nth(25).waitFor();
+  await page.waitForFunction(()=>document.activeElement===Array.from(document.querySelectorAll('.mail-link')).at(-1));
+  assert.equal(await button(page,'收到').getAttribute('aria-pressed'),'true');
+  const restored=await last.boundingBox();
+  assert.ok(restored&&restored.y>=0&&restored.y+restored.height<=580);
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+  await click(page,'全部');
+  assert.equal(await page.locator('.mail-row').count(),20);
+});
+
+test('同一时刻的两封定时信以编号区分，取消中不能再点保留', {timeout:25000},async t=>{
+  const app=await boot({assets:await loadAssets()});
+  const browser=await launch();
+  t.after(async()=>{await browser.close();await app.cleanup();});
+  const page=await browser.newPage({viewport:{width:320,height:620}});
+  page.setDefaultTimeout(4000);
+  await page.goto(app.origin);
+  await page.getByLabel('账号',{exact:true}).fill(app.accounts[0].login);
+  await page.getByLabel('密码',{exact:true}).fill(app.accounts[0].password);
+  await click(page,'登录');
+  await visit(page);
+  const schedule=beijingTime(Date.now()+3600000);
+  const titles:string[]=[];
+  for (let i=0;i<2;i++){
+    await click(page,'写信');
+    await page.getByLabel('信件正文').fill('合成同分钟 '+i);
+    await page.getByLabel('定时投递',{exact:true}).check();
+    await page.getByLabel('投递时间（北京时间）').fill(schedule);
+    await click(page,'核对信件');
+    await click(page,'确认定时投递');
+    const receipt=page.locator('.mail-scheduled');
+    await receipt.waitFor();
+    titles.push((await receipt.innerText()).split('信件编号 ')[1]);
+    await page.locator('.mail-row').nth(i).waitFor();
+  }
+  assert.notEqual(titles[0],titles[1]);
+  const row=(i:number)=>page.locator('.mail-row').filter({has:page.getByText('信件编号 '+titles[i],{exact:true})});
+  const gate=Promise.withResolvers<void>();
+  t.after(()=>gate.resolve());
+  await page.route('**/api/me/mail/*',async route=>{
+    if(route.request().method()==='DELETE')await gate.promise;
+    await route.continue();
+  });
+  await row(0).getByText('取消投递',{exact:true}).click();
+  await click(page,'确认取消投递');
+  await page.getByText('正在取消…',{exact:true}).waitFor();
+  assert.equal(await button(page,'保留定时信').isDisabled(),true);
+  gate.resolve();
+  await row(0).waitFor({state:'detached'});
+  await row(1).waitFor();
+  assert.equal(await page.getByText(/合成同分钟/).count(),0);
+});

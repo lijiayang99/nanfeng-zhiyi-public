@@ -1,0 +1,430 @@
+.nf-call {
+  --call-ink: #fff7f1;
+  --call-soft: #e8dbe0;
+  --call-edge: rgb(255 247 240 / 22%);
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  justify-items: center;
+  gap: 1rem;
+  padding: max(1rem, env(safe-area-inset-top)) max(1.1rem, env(safe-area-inset-right))
+    calc(2rem + env(safe-area-inset-bottom)) max(1.1rem, env(safe-area-inset-left));
+  color: var(--call-ink);
+  background:
+    radial-gradient(ellipse at 20% 10%, #a96267 0%, transparent 46%),
+    radial-gradient(ellipse at 95% 2%, #975449 0%, transparent 46%),
+    radial-gradient(ellipse at 86% 64%, #3f3f68 0%, transparent 62%),
+    linear-gradient(165deg, #5f4359 0%, #342e46 53%, #172337 100%);
+}
+
+.nf-call > :is(div, button) {
+  position: relative;
+}
+
+.nf-call button:focus-visible {
+  outline: 2px solid #ffd2a8;
+  outline-offset: 4px;
+}
+
+.nf-call button:active:not(:disabled) {
+  transform: scale(.94);
+}
+
+.nf-call button:disabled {
+  opacity: .48;
+  cursor: default;
+}
+
+.nf-call .nf-call-remote {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+}
+
+.nf-call[data-video="true"]:not([data-minimized="true"]) .nf-call-remote {
+  opacity: 1;
+}
+
+.nf-call[data-video="true"]:not([data-minimized="true"])::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, #152033cf 0%, transparent 33%, transparent 54%, #101b2cda 100%);
+}
+
+.nf-call-header {
+  width: min(100%, 35rem);
+  min-height: 48px;
+  display: grid;
+  align-items: center;
+  justify-items: center;
+}
+
+.nf-call-header .nf-call-minimize {
+  position: absolute;
+  inset-inline-start: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--call-edge);
+  border-radius: 50%;
+  background: rgb(255 247 240 / 13%);
+  color: var(--call-ink);
+}
+
+.nf-call-mode {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  color: var(--call-ink);
+  font-size: .87rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+}
+
+.nf-call-person {
+  align-self: center;
+  justify-self: stretch;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  min-width: 0;
+}
+
+.nf-call-person h2 {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: clamp(1.85rem, 7vw, 2.6rem);
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: .045em;
+}
+
+.nf-call-orbit {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 108px;
+  height: 108px;
+  margin: 1.35rem 0 2.15rem;
+  border: 1px solid rgb(255 236 218 / 55%);
+  border-radius: 50%;
+  background: #ac756d;
+  box-shadow: 0 0 4rem #f2ad8680, inset 0 0 0 4px rgb(255 242 222 / 21%);
+}
+
+.nf-call-orbit::before,
+.nf-call-orbit::after {
+  position: absolute;
+  inset: -12px;
+  content: "";
+  border: 1px solid rgb(255 232 219 / 23%);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.nf-call-orbit::after {
+  inset: -25px;
+  border-color: rgb(255 232 219 / 11%);
+}
+
+.nf-call[data-state="incoming"] .nf-call-orbit::after {
+  animation: nf-call-pulse 2.4s ease-out infinite;
+}
+
+@keyframes nf-call-pulse {
+  from { transform: scale(.87); opacity: 1; }
+  to { transform: scale(1.12); opacity: 0; }
+}
+
+.nf-call-status {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .36rem;
+  margin-top: .55rem;
+  color: var(--call-soft);
+  font-size: .93rem;
+}
+
+.nf-call-duration {
+  font-variant-numeric: tabular-nums;
+}
+
+.nf-call-live-dot {
+  width: .42rem;
+  height: .42rem;
+  border-radius: 50%;
+  background: #aee8c8;
+  box-shadow: 0 0 .6rem #98e7b7a0;
+}
+
+.nf-call[data-video="true"] .nf-call-person {
+  align-self: start;
+  margin-top: .28rem;
+  text-shadow: 0 1px 7px #10131c;
+}
+
+.nf-call[data-video="true"] .nf-call-person h2 {
+  font-size: 1.22rem;
+}
+
+.nf-call[data-video="true"] .nf-call-person .nf-call-status {
+  font-size: .81rem;
+  margin-top: .3rem;
+  color: var(--call-ink);
+}
+
+.nf-call .nf-call-self {
+  position: absolute;
+  inset-inline-end: max(1rem, env(safe-area-inset-right));
+  bottom: calc(8.65rem + env(safe-area-inset-bottom));
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  z-index: 1;
+  width: clamp(66px, 23vw, 130px);
+  aspect-ratio: 3 / 4;
+  max-height: 28%;
+  border: 1px solid rgb(255 255 255 / 37%);
+  border-radius: 15px;
+  color: var(--call-soft);
+  background: #2b2d42;
+  box-shadow: 0 9px 24px #11152748;
+}
+
+.nf-call-self video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.nf-call-self[data-front="true"] video {
+  transform: scaleX(-1);
+}
+
+.nf-call-self[data-camera="false"] video,
+.nf-call[data-minimized="true"] .nf-call-self {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.nf-call-bottom {
+  align-self: end;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .65rem;
+  width: min(100%, 27rem);
+  z-index: 2;
+}
+
+.nf-call-actions {
+  display: flex;
+  align-items: start;
+  justify-content: center;
+  gap: clamp(.4rem, 5vw, 1.25rem);
+  width: 100%;
+}
+
+.nf-call-actions .nf-call-action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .55rem;
+  width: clamp(3.9rem, 18vw, 5rem);
+  min-width: 0;
+  color: var(--call-ink);
+  font-size: clamp(.72rem, 3.4vw, .82rem);
+  white-space: nowrap;
+  line-height: 1.35;
+  border-radius: 1.1rem;
+  background: none;
+}
+
+.nf-call-action-icon {
+  display: grid;
+  place-items: center;
+  width: clamp(49px, 14vw, 64px);
+  aspect-ratio: 1;
+  border: 1px solid var(--call-edge);
+  border-radius: 50%;
+  background: rgb(252 244 243 / 15%);
+  box-shadow: 0 4px 11px #15162832, inset 0 1px 0 #fff2;
+  transition: background .15s ease, color .15s ease;
+}
+
+.nf-call-action[aria-pressed="true"] .nf-call-action-icon {
+  color: #322d41;
+  background: #fff2ea;
+}
+
+.nf-call-action[data-tone="decline"] .nf-call-action-icon {
+  border-color: #ffd6cc38;
+  background: linear-gradient(145deg, #d9615a, #b83d4a);
+}
+
+.nf-call-action[data-tone="answer"] .nf-call-action-icon {
+  border-color: #d8ffe13d;
+  background: linear-gradient(145deg, #53866d, #28674f);
+}
+
+.nf-call-feedback,
+.nf-call .nf-call-unblock {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .45rem;
+  padding: .55rem .86rem;
+  border: 1px solid var(--call-edge);
+  border-radius: 2rem;
+  background: #252636e6;
+  color: var(--call-ink);
+  font-size: .81rem;
+  text-align: center;
+}
+
+.nf-call .nf-call-unblock {
+  min-height: 44px;
+}
+
+.nf-call[data-minimized="true"] {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  inset: max(4.75rem, calc(4.5rem + env(safe-area-inset-top))) max(.7rem, env(safe-area-inset-right)) auto auto;
+  width: min(17.5rem, calc(100vw - 1.4rem));
+  border: 1px solid #ffffff31;
+  border-radius: 20px;
+  background: linear-gradient(130deg, #403445f7 15%, #262e44fb 78%);
+  box-shadow: 0 8px 30px #25202f55;
+  overflow: visible;
+}
+
+.nf-call .nf-call-restore {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: .6rem;
+  min-width: 0;
+  min-height: 46px;
+  padding: 3px .45rem;
+  border-radius: 14px;
+  color: var(--call-ink);
+  text-align: start;
+}
+
+.nf-call-mini-avatar {
+  flex: 0 0 auto;
+}
+
+.nf-call-mini-copy {
+  display: grid;
+  flex: 1;
+  gap: .12rem;
+  min-width: 0;
+}
+
+.nf-call-mini-copy strong,
+.nf-call-mini-copy > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nf-call-mini-copy strong {
+  font-size: .84rem;
+}
+
+.nf-call-mini-copy > span {
+  color: var(--call-soft);
+  font-size: .69rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.nf-call .nf-call-mini-end {
+  display: grid;
+  flex: 0 0 44px;
+  place-items: center;
+  height: 44px;
+  border: 1px solid #ffcfc132;
+  border-radius: 14px;
+  color: var(--call-ink);
+  background: #a74858;
+}
+
+.nf-call-toast {
+  position: fixed;
+  z-index: 61;
+  left: 50%;
+  bottom: calc(5rem + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: min(27rem, calc(100vw - 2rem));
+  padding: .75rem 1.1rem;
+  border: 1px solid #ffefe530;
+  border-radius: 1.45rem;
+  color: #fff4eb;
+  background: #3b3043f7;
+  box-shadow: 0 8px 28px #30273f33;
+  font-size: .88rem;
+  line-height: 1.55;
+  text-align: center;
+  pointer-events: none;
+}
+
+@media (max-height: 455px) {
+  .nf-call {
+    gap: .4rem;
+    padding-bottom: calc(.6rem + env(safe-area-inset-bottom));
+  }
+
+  .nf-call-orbit {
+    margin: 0 0 .4rem;
+    scale: .72;
+  }
+
+  .nf-call .nf-call-self {
+    bottom: calc(5.65rem + env(safe-area-inset-bottom));
+  }
+
+  .nf-call-actions .nf-call-action {
+    gap: .35rem;
+  }
+
+  .nf-call-action-icon {
+    width: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nf-call[data-state="incoming"] .nf-call-orbit::after {
+    animation: none;
+  }
+
+  .nf-call-action-icon {
+    transition: none;
+  }
+}
+
+.nf-call-live-dot[data-recovering="true"] {
+  background: #ffd0a2;
+  box-shadow: 0 0 .6rem #ffbd8a90;
+}

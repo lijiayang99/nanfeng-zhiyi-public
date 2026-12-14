@@ -1,0 +1,27 @@
+.today-together {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  display: grid;
+  gap: 10px;
+  margin: 12px 0 4px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  background: var(--soft);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.today-together h3, .today-together h4, .today-together p { margin: 0; }
+.today-together header, .today-together h3, .today-actions { display: flex; align-items: center; gap: 7px; }
+.today-together header { justify-content: space-between; }
+.today-together h3 { font-size: .96rem; }
+.today-together h4 { font-size: .86rem; color: var(--muted); }
+.today-together time, .today-reaction { color: var(--muted); font-size: .8rem; }
+.today-sides, .today-choices { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+.today-sides > div, .today-draft { display: grid; gap: 6px; align-content: start; justify-items: start; min-width: 0; }
+.today-sides > div { padding: 8px; border-radius: 12px; background: var(--paper); }
+.today-actions { flex-wrap: wrap; }
+.today-choices { width: 100%; }
+.today-together button { min-height: 44px; max-width: 100%; white-space: normal; font-size: .84rem; }
+.today-choices button[aria-pressed="true"] { border-color: var(--accent); background: var(--paper); font-weight: 650; }

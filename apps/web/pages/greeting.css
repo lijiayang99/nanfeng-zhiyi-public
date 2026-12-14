@@ -1,0 +1,36 @@
+.greetings .wish-preview {
+  display:grid;
+  place-items:center;
+  background:radial-gradient(ellipse at 50% 70%,var(--soft),transparent 78%),var(--field);
+  border-radius:22px;
+  overflow:hidden;
+  padding-block:6px;
+}
+.wish-preview .love-art{width:min(100%,clamp(134px,32dvh,266px))}
+.wish-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.wish-options button {
+  display:grid;
+  justify-items:center;
+  align-content:center;
+  gap:2px;
+  padding:6px 2px;
+  border:1px solid var(--line);
+  border-radius:16px;
+  background:var(--field);
+  font-size:.88rem;
+}
+.wish-options .love-art{width:min(100%,62px)}
+.wish-options button[aria-pressed=true]{background:var(--soft);border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.greetings .hint{margin:0}
+.timeline .bubble.wish-bubble{padding:0;border-radius:0;box-shadow:none;background:none;width:min(48vw,184px);overflow:visible}
+.timeline .highlight .bubble.wish-bubble{border-radius:22px;box-shadow:0 0 0 3px var(--accent)}
+.wish-bubble .wish-action{display:block;width:100%;border-radius:22px}
+.wish-bubble .love-art{filter:drop-shadow(0 3px 4px #77322c19)}
+.quotation .love-art{display:inline-block;width:44px;vertical-align:middle}
+@media(max-height:470px) and (min-width:530px){
+  .sheet.greet{width:650px}
+  .greetings{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+  .greetings .wish-preview{grid-column:1;grid-row:1/4}
+  .wish-preview .love-art{width:min(100%,52dvh)}
+  .wish-options .love-art{width:40px}
+}

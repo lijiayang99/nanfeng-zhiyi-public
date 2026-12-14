@@ -1,0 +1,47 @@
+.timeline .archive-entry p {
+  cursor: text;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.archive-system {
+  display: flex;
+  justify-content: center;
+  color: var(--muted);
+  font-size: .78rem;
+  text-align: center;
+}
+
+.archive-system .unit {
+  align-items: center;
+  gap: 5px;
+}
+
+.archive-system p {
+  padding: 7px 13px;
+  border-radius: 15px;
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.archive-system .meta {
+  justify-content: center;
+}
+
+.history-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.history-navigation .older {
+  margin: 0;
+  min-height: 38px;
+}
+.context-feedback { margin: .55rem auto; text-align: center; }
+.context-feedback p { margin-bottom: .35rem; }
+.context-newer { margin-top: .8rem; }
+.timeline-context .bubble.text p { cursor: text; user-select: text; -webkit-user-select: text; }
+.highlight.archive-system p { box-shadow: 0 0 0 3px var(--accent); }

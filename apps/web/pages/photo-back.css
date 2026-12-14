@@ -1,0 +1,33 @@
+.image-viewer.paper-back[open]{background:#352b30ed;align-items:safe center;padding:0;color:var(--ink)}
+.photo-back {
+  width:min(100%,450px);
+  margin:auto;
+  min-height:0;
+  isolation:isolate;
+  padding: max(12px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(22px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));
+  background:linear-gradient(140deg,var(--soft),transparent 42%),var(--paper);
+  border-radius:22px;
+  display:flex;flex-direction:column;gap:15px;overflow-wrap:anywhere;
+  line-height:1.65;
+}
+.photo-back header,.photo-stamp{display:flex;align-items:center;gap:18px}
+.photo-back header {justify-content:space-between;padding-right:12px}
+.photo-back header>svg{color:var(--accent)}
+.photo-back h2,.photo-back h3,.photo-back p {margin:0}
+.photo-back h2{font:600 1.18rem/1.5 serif;letter-spacing:.12em}
+.photo-stamp{padding:4px 6px 14px;border-bottom:1px dashed var(--line)}
+.photo-stamp img{width:84px;height:74px;object-fit:cover;border:5px solid #fff;border-bottom-width:12px;box-shadow:0 4px 12px #52293326;transform:rotate(-5deg)}
+.photo-back small,.photo-stamp time{color:var(--muted);font-size:.81rem}
+.photo-back small{margin-top:-10px}
+.photo-back h3,.photo-back label{font-size:1rem;font-weight:600}
+.photo-back textarea{display:block;width:100%;font:400 1rem/1.85 system-ui;color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:8px;resize:vertical;background:repeating-linear-gradient(transparent 0 calc(1.85em - 1px),var(--line) calc(1.85em - 1px) 1.85em) 0 10px,var(--field)}
+.photo-back article p{font-size:.94rem;color:var(--muted);white-space:pre-wrap;max-height:28dvh;overflow:auto}
+.photo-back .option{width:100%}
+.photo-back button{min-height:44px}
+@media(max-width:470px){.photo-back{border-radius:0;min-height:100%}}
+@media(prefers-reduced-motion:no-preference){
+  .photo-back{animation:back-turn .33s ease-out}
+  @keyframes back-turn{from{opacity:.2;transform:perspective(1000px) rotateY(-46deg)}to{opacity:1;transform:perspective(1000px) rotateY(0)}}
+}
+.image-viewer .photo-resume{position:fixed;bottom:max(14px,env(safe-area-inset-bottom));right:14px;min-height:44px}
+.image-viewer.paper-back:has(.photo-resume) .photo-back{padding-bottom:84px}

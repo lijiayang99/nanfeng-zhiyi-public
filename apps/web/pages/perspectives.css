@@ -1,0 +1,21 @@
+.perspective-panel {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--soft);
+}
+.perspective-panel summary { cursor: pointer; padding: 12px 14px; font-weight: 650; }
+.perspective-content { display: grid; gap: 8px; padding: 0 14px 14px; }
+.perspective-content p { margin: 0; overflow-wrap: anywhere; }
+.perspective-hint, .perspective-status { font-size: .84rem; color: var(--muted); }
+.perspective-content form { display: grid; gap: 8px; }
+.perspective-content label { display: grid; gap: 5px; }
+.perspective-content textarea {
+  box-sizing: border-box; width: 100%; min-width: 0; resize: vertical; padding: 8px 10px;
+  background: var(--field, var(--paper)); border: 1px solid var(--line); border-radius: 12px; color: var(--ink); font-size: 1rem;
+}
+.perspective-content button { justify-self: start; min-height: 44px; }
+.perspective-note { display: grid; gap: 6px; padding: 10px 12px; border-radius: 12px; background: var(--paper); }
+.perspective-note h3 { margin: 0; font-size: .9rem; }
+.perspective-note p { white-space: pre-wrap; }
+.perspective-actions { display: flex; flex-wrap: wrap; gap: 8px; }

@@ -1,0 +1,77 @@
+.shared-wishes, .wish-group { display: grid; gap: 10px; min-width: 0; }
+.shared-wishes h4, .wish-group h5, .shared-wishes p { margin: 0; overflow-wrap: anywhere; }
+.wish-editor { border: 1px solid var(--line); border-radius: 16px; padding: 12px; }
+.wish-editor select {
+  box-sizing: border-box;
+  min-height: 44px;
+  min-width: 0;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+.shared-wishes .moments-actions { flex-wrap: wrap; }
+.shared-wishes button { min-height: 44px; }
+.wish-conflict { display: grid; gap: 6px; justify-items: start; }
+.moments-tabs.has-wishes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.moments-tabs.has-wishes button { min-height: 44px; gap: 4px; }
+
+.shared-wishes {
+  --wish-sun:#ffcf87; --wish-lake:#cce1df; --wish-tone:#9f4437;
+  --wish-sky:#ffeddc;
+  grid-template-columns:minmax(0,1fr);
+  row-gap:16px;
+}
+.night .shared-wishes {
+  --wish-sun:#d49b80; --wish-lake:#536775; --wish-tone:#ffbdae; --wish-sky:#534052;
+}
+.leaf .shared-wishes {
+  --wish-sun:#ffda95; --wish-lake:#afd9cd; --wish-tone:#216452; --wish-sky:#e3f3e3;
+}
+.shared-wishes .wish-horizon {
+  position:relative;
+  isolation:isolate;
+  display:grid;
+  justify-content:start;
+  padding:17px 15px;
+  overflow:hidden;
+  color:var(--ink);
+  background:linear-gradient(115deg,var(--soft),var(--wish-sky));
+  border-radius:20px;
+}
+.shared-wishes .wish-horizon h3 {font-size:1.14rem;letter-spacing:.04em;line-height:1.45}
+.wish-horizon .wish-tally {font-size:.8rem;line-height:1.45; color:var(--ink)}
+.wish-horizon .wish-voyage {
+  position:absolute;right:0;bottom:0;width:min(49%,225px);z-index:-1;
+}
+.wish-horizon .option {justify-self:start;background:var(--field);color:var(--wish-tone);padding-inline:14px}
+.shared-wishes .wish-group {
+  grid-template-columns:minmax(0,1fr);
+  color:var(--ink);
+}
+.shared-wishes .wish-group h4 {font:600 1rem/1.6 var(--serif);letter-spacing:.04em}
+.shared-wishes .wish-group h5 {font:600 1.08rem/1.45 var(--serif);min-width:0}
+.shared-wishes .moments-card {min-width:0;padding:15px 14px 7px;gap:10px}
+.shared-wishes .moments-card-title {align-items:center}
+.shared-wishes .moments-card-title>span {
+  padding:4px 9px;background:var(--soft);border-radius:10px;
+  color:var(--wish-tone);font-weight:600;
+}
+.shared-wishes .moments-card>.moments-actions {
+  border-top:1px dashed var(--line);padding-top:4px;gap:2px;
+}
+.shared-wishes .moments-card>.moments-actions>button:first-child {
+  color:var(--wish-tone);font-weight:600;margin-inline-end:auto;
+}
+.shared-wishes .moments-actions button {padding-inline:5px}
+.shared-wishes .moments-body {font-size:.95rem}
+.shared-wishes .wish-editor {background:var(--field);display:grid;gap:14px}
+.wish-editor label, .wish-editor input, .wish-editor textarea {min-width:0}
+.wish-editor .moments-edit-actions {flex-wrap:wrap}
+.moments-tabs.has-wishes button {flex-wrap:wrap;padding:6px 2px}
+@media(max-width:360px) {
+  .moments-tabs.has-wishes button svg { display:none }
+  .wish-horizon .wish-voyage {width:45%}
+}

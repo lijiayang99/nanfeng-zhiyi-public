@@ -1,0 +1,52 @@
+.clip-bubble {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(var(--clip-width), 56vw);
+  max-width: 100%;
+  aspect-ratio: var(--clip-ratio);
+  overflow: hidden;
+  background: var(--soft);
+  color: var(--ink);
+  background-image: linear-gradient(145deg, var(--field), var(--soft));
+}
+.clip-bubble:disabled { cursor: default; }
+.clip-bubble img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.clip-play, .clip-stamp {
+  z-index: 1;
+  background: #211b24db;
+  color: white;
+}
+.clip-play { display: grid; place-items: center; border-radius: 50%; width: 44px; height: 44px; padding-left: 2px; }
+.clip-stamp {
+  position: absolute;
+  inset: auto 7px 7px auto;
+  display: inline-flex;
+  gap: 5px;
+  padding: 3px 7px;
+  border-radius: 9px;
+  font-size: .73rem;
+  font-variant-numeric: tabular-nums;
+}
+.clip-bubble:focus-visible { outline: 2px solid white; outline-offset: -4px; }
+.bubble.clip .quotation { max-width: min(55vw, 200px); margin: 8px; }
+.history-window .clip-bubble { border-radius: 12px; }
+.clip-viewer {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  background: #140f11f2;
+  color: #fff7f4;
+  padding: max(58px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right))
+    max(24px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+}
+.clip-viewer[open] { display: grid; place-items: center; }
+.clip-stage { position: relative; display: grid; place-items: center; width: 100%; height: 100%; min-height: 0; }
+.clip-stage video { display: block; width: 100%; max-width: 900px; max-height: 100%; object-fit: contain; }
+.clip-stage > p, .clip-stage > button, .clip-failure { position: absolute; text-align: center; z-index: 1; }
+.clip-stage p { padding: 8px 12px; background: #211b24ed; border-radius: 12px; font-size: .9rem; }
+.clip-stage button { background: #372c3b; color: #fff7f4; border-color: #795c71; }
+.clip-failure button { margin-top: 8px; }
+.clip-viewer .viewer-close { z-index: 2; }
