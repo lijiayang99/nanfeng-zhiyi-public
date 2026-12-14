@@ -1,0 +1,12 @@
+name: 使用或开发问题
+description: 询问本地运行、配置、测试或代码结构
+title: "[提问] "
+labels: ["question"]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: 你遇到了什么困难？
+      description: 写明已经尝试的步骤和相关版本。不要附上完整启动日志、密钥或私人信息。
+    validations:
+      required: true

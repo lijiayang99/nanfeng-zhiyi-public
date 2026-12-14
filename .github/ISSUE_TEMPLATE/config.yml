@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 私密报告安全或隐私问题
+    url: https://github.com/lijiayang99/nanfeng-zhiyi-public/security/advisories/new
+    about: 请在此私下告知维护者。不要在公开讨论中披露漏洞细节、真实消息或登录信息。
